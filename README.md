@@ -4,7 +4,31 @@ A browser Sudoku game with a Python/Flask backend and a vanilla HTML/CSS/JS
 frontend. All sudoku logic (validation, solving, solution counting, puzzle
 generation) is implemented from scratch — no external sudoku packages.
 
-![Python](https://img.shields.io/badge/python-3.8+-blue) ![Flask](https://img.shields.io/badge/flask-3.x-black) ![JS](https://img.shields.io/badge/frontend-vanilla_JS-yellow)
+![Python](https://img.shields.io/badge/python-3.8+-blue) ![Flask](https://img.shields.io/badge/flask-3.x-black) ![JS](https://img.shields.io/badge/frontend-vanilla_JS-yellow) ![Made with opencode](https://img.shields.io/badge/built_with-opencode_+_GLM_5.2_(max)-purple)
+
+## Origin / making-of
+
+This project was built as a follow-up to a coding-assistant comparison video:
+**https://youtu.be/phtIqZcVLQE**
+
+The entire game — backend sudoku engine plus the HTML/CSS/JS frontend — was
+produced from a single plain-language prompt using
+[opencode](https://opencode.ai) with the **GLM 5.2 (max)** model. No
+sudoku-related packages were used; the generator/solver/uniqueness logic is
+all hand-written from the prompt's instructions, and the result was verified
+end-to-end (engine self-test + live API) on Python 3.13.
+
+### The initial prompt that kicked it off
+
+> Code a sudoku browser game. The game should have a button for generating a
+> sudoku and a dropdown for selecting the difficulty level.
+>
+> Then the sudoku shall be displayed, the user shall be able to play it. With
+> all the rules that are usual. Make sure it works completely and is
+> well-designed. Do not use external packages for the sudoku logic. Implement
+> the algorithms yourself for all necessary parts.
+>
+> Stack: Python Backend, HTML JS CSS Frontend
 
 ## Screenshots
 
@@ -46,19 +70,34 @@ sudoku-game/
   ```powershell
   winget install Python.Python.3
   ```
-  Then **reopen your terminal** so PATH updates and verify with `python --version`.
+  Then reopen your terminal so PATH updates and verify with `python --version`.
 
 ## Setup & run
 
 ```powershell
-# 1. Install dependencies (Flask)
-pip install -r C:\Users\AC\sudoku-game\backend\requirements.txt
+# 0. Clone and enter the project
+git clone https://github.com/gvrlab/sudoku-game.git
+cd sudoku-game
 
-# 2. Start the server
-python C:\Users\AC\sudoku-game\backend\app.py
+# 1. (Recommended) create & activate a virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1      # Windows PowerShell
+# source .venv/bin/activate        # macOS/Linux
 
-# 3. Open the game in your browser
+# 2. Install dependencies (Flask)
+pip install -r backend/requirements.txt
+
+# 3. Start the server
+python backend/app.py
+
+# 4. Open the game in your browser
 #    http://127.0.0.1:5000
+```
+
+## Quick start (one-liner, from the repo root)
+
+```powershell
+pip install -r backend/requirements.txt; python backend/app.py
 ```
 
 ## Verify the engine (no Flask needed)
@@ -67,7 +106,7 @@ The engine has a built-in self-test that generates one puzzle per difficulty,
 checks each has a unique solution, and prints a summary:
 
 ```powershell
-python C:\Users\AC\sudoku-game\backend\sudoku.py
+python backend/sudoku.py
 ```
 
 Expected output:
