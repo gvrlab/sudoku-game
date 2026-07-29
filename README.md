@@ -32,7 +32,10 @@ end-to-end (engine self-test + live API) on Python 3.13.
 
 ## Screenshots
 
-Run the game (see below) and play it yourself — `Status: verified end-to-end on Python 3.13.`
+![Game in play](docs/screenshot1.png)
+
+> Run the game (see [Setup & run](#setup--run)) and play it yourself — verified
+> end-to-end on Python 3.13.
 
 ## Features
 
